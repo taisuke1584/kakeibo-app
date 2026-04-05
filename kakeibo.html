@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>家計簿</h2>
+
 <input type="number" id="eating_out" placeholder="外食費">
 <input type="number" id="cooking" placeholder="自炊費">
 
@@ -5,22 +14,25 @@
 
 <script>
 function sendData() {
-  const url = "https://script.google.com/macros/s/AKfycbzaefwVUtnr7-0a_tNqGT1dajEYGLoRu6uk6L4U2mjT_M02dSvWt02IXN_MSMlmjzeyzQ/exec";
+  const url = "https://script.google.com/macros/s/AKfycby5rwSVv5VCcCdpIvNP6-0NPjz0__BSoxvHFnF4b9obVV-h4uZXAFYVm6K_Zn5QcQ3cyw/exec";
 
   const data = {
     eating_out: document.getElementById("eating_out").value || 0,
     cooking: document.getElementById("cooking").value || 0
   };
 
-fetch(url, {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify(data)
-})
-.then(res => res.text())
-.then(res => alert("成功：" + res))
-.catch(err => alert("エラー：" + err));
-
+  fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.text())
+  .then(res => alert("送信成功"))
+  .catch(err => alert("エラー"));
+}
 </script>
+
+</body>
+</html>
